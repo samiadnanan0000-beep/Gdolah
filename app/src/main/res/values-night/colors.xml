@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#2DD4BF</color>
+    <color name="colorOnPrimary">#042F2E</color>
+    <color name="colorPrimaryContainer">#115E59</color>
+    <color name="colorOnPrimaryContainer">#CCFBF1</color>
+    <color name="colorSecondary">#14B8A6</color>
+    <color name="colorOnSecondary">#042F2E</color>
+    <color name="colorBackground">#0B1416</color>
+    <color name="colorSurface">#132024</color>
+    <color name="colorSurfaceVariant">#1A2C31</color>
+    <color name="colorOnSurface">#E2E8F0</color>
+    <color name="colorOnSurfaceVariant">#94A3B8</color>
+    <color name="colorOutline">#2A4046</color>
+
+    <color name="statusScheduledBg">#134E4A</color>
+    <color name="statusScheduledText">#5EEAD4</color>
+    <color name="statusSendingBg">#451A03</color>
+    <color name="statusSendingText">#FCD34D</color>
+    <color name="statusSentBg">#14532D</color>
+    <color name="statusSentText">#86EFAC</color>
+    <color name="statusFailedBg">#450A0A</color>
+    <color name="statusFailedText">#FCA5A5</color>
+
+    <color name="bannerWarningBg">#291F09</color>
+    <color name="bannerWarningStroke">#78350F</color>
+    <color name="bannerWarningText">#FDE68A</color>
+    <color name="bannerInfoBg">#0F2929</color>
+    <color name="bannerInfoStroke">#115E59</color>
+</resources>

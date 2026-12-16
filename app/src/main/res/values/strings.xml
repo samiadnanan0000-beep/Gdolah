@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مِرسال</string>
+    <string name="app_subtitle">جدولة الرسائل النصية تلقائياً</string>
+
+    <!-- Permission disclosure & actions -->
+    <string name="permission_banner_title">صلاحيات الإرسال التلقائي في الخلفية</string>
+    <string name="permission_banner_desc">يحتاج التطبيق إلى صلاحية إرسال الرسائل (SEND_SMS) لإرسال رسائلك المجدولة تلقائياً في موعدها عبر SmsManager دون تأكيد يدوي، وصلاحية جهات الاتصال (READ_CONTACTS) بشكل اختياري لاختيار المستلم بسهولة.</string>
+    <string name="permission_exact_alarm_note">• على أندرويد 12+ يُنصح بتفعيل صلاحية «المنبهات والتذكيرات» لضمان دقة الإرسال في الثانية المحددة.</string>
+    <string name="permission_notif_note">• صلاحية الإشعارات تتيح تنبيهك فور نجاح أو فشل الإرسال في الخلفية.</string>
+    <string name="btn_grant_sms_permission">تفعيل صلاحية الرسائل</string>
+    <string name="btn_grant_exact_alarm">ضبط المنبه الدقيق</string>
+    <string name="btn_grant_notifications">تفعيل الإشعارات</string>
+    <string name="btn_hide_info">إخفاء</string>
+    <string name="btn_permissions_info">تنبيه الصلاحيات والقيود</string>
+    <string name="permission_all_ready">جميع صلاحيات الإرسال التلقائي مفعّلة وجاهزة</string>
+    <string name="permission_legacy_ready">يعمل التطبيق بصلاحيات التثبيت المباشرة على هذا الإصدار من أندرويد</string>
+
+    <!-- Dialog explaining permissions & limitations -->
+    <string name="dialog_permissions_title">آلية العمل والصلاحيات المطلوبة</string>
+    <string name="dialog_permissions_body">1. صلاحية إرسال الرسائل (SEND_SMS):\nمطلوبة لإرسال الرسائل تلقائياً في الخلفية عند حلول الموعد عبر خدمة SmsManager دون فتح تطبيق الرسائل الافتراضي.\n\n2. صلاحية جهات الاتصال (READ_CONTACTS - اختيارية):\nتُستخدم فقط عند الضغط على زر اختيار مستلم من دفتر الهاتف.\n\n3. العمل في الخلفية وإعادة التشغيل:\nتُحفظ الرسائل محلياً في SQLite وتُعاد جدولتها تلقائياً بعد إعادة تشغيل الهاتف.\n\nتنبيه مهم للأجهزة الحديثة:\nبعض الشركات (مثل شاومي وهواوي وسامسونج) قد توقف التطبيقات في الخلفية لتوفير البطارية؛ يُنصح باستثناء «مِرسال» من تحسين البطارية لضمان دقة الإرسال.</string>
+    <string name="btn_ok">حسناً</string>
+    <string name="btn_battery_settings">إعدادات البطارية</string>
+
+    <!-- Main screen filters & empty state -->
+    <string name="filter_all">الكل (%d)</string>
+    <string name="filter_scheduled">مجدولة (%d)</string>
+    <string name="filter_sent">مُرسلة (%d)</string>
+    <string name="filter_failed">فاشلة (%d)</string>
+    <string name="empty_title">لا توجد رسائل في هذه القائمة</string>
+    <string name="empty_subtitle">اضغط على زر «رسالة جديدة» بالأسفل لجدولة رسالة نصية تُرسل تلقائياً في الموعد المحدد.</string>
+    <string name="fab_new_message">رسالة جديدة</string>
+
+    <!-- Status labels -->
+    <string name="status_scheduled">مجدولة</string>
+    <string name="status_sending">جاري الإرسال</string>
+    <string name="status_sent">مُرسلة</string>
+    <string name="status_failed">فشل الإرسال</string>
+
+    <!-- Recurrence labels -->
+    <string name="recurrence_once">مرة واحدة</string>
+    <string name="recurrence_daily">يومياً</string>
+    <string name="recurrence_weekly">أسبوعياً</string>
+    <string name="recurrence_monthly">شهرياً</string>
+
+    <!-- Item actions & confirmations -->
+    <string name="btn_edit">تعديل</string>
+    <string name="btn_delete">حذف</string>
+    <string name="btn_reschedule">إعادة الجدولة</string>
+    <string name="dialog_delete_title">حذف الرسالة المجدولة</string>
+    <string name="dialog_delete_message">هل تريد بالتأكيد حذف هذه الرسالة وإلغاء جدولتها؟</string>
+    <string name="btn_confirm_delete">نعم، احذف</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="msg_deleted">تم حذف الرسالة وإلغاء المنبه</string>
+    <string name="msg_scheduled_success">تمت جدولة الرسالة بنجاح</string>
+    <string name="msg_scheduled_inexact_warning">تم الحفظ، لكن دقة المنبه تتطلب تفعيل «المنبهات والتذكيرات» من الإعدادات</string>
+    <string name="msg_updated_success">تم تحديث موعد ومحتوى الرسالة</string>
+    <string name="failure_reason_prefix">سبب الفشل: %s</string>
+    <string name="scheduled_at_format">الموعد: %s</string>
+    <string name="sent_at_format">أُرسلت في: %s</string>
+
+    <!-- Compose / Edit screen -->
+    <string name="title_new_sms">جدولة رسالة جديدة</string>
+    <string name="title_edit_sms">تعديل رسالة مجدولة</string>
+    <string name="label_recipient_phone">رقم هاتف المستلم</string>
+    <string name="hint_recipient_phone">مثال: 0501234567 أو +966501234567</string>
+    <string name="btn_pick_contact">جهات الاتصال</string>
+    <string name="label_recipient_name">اسم المستلم (اختياري)</string>
+    <string name="label_message_body">نص الرسالة النصية</string>
+    <string name="hint_message_body">اكتب رسالتك هنا…</string>
+    <string name="char_counter_format">%1$d حرف • %2$d جزء (%3$s)</string>
+    <string name="encoding_arabic">ترميز عربي/مختلط</string>
+    <string name="encoding_gsm">ترميز لاتيني</string>
+    <string name="section_schedule_time">موعد الإرسال التلقائي</string>
+    <string name="btn_pick_date">اختيار التاريخ</string>
+    <string name="btn_pick_time">اختيار الوقت</string>
+    <string name="section_recurrence">التكرار</string>
+    <string name="btn_save_schedule">حفظ وجدولة الإرسال</string>
+    <string name="btn_update_schedule">حفظ التعديلات</string>
+    <string name="sim_default_note">سيتم الإرسال تلقائياً عبر شريحة الاتصال الافتراضية، مع تقسيم الرسائل الطويلة تلقائياً عند الحاجة.</string>
+
+    <!-- Validation & errors -->
+    <string name="validation_empty_phone">يرجى إدخال رقم هاتف صحيح للمستلم</string>
+    <string name="validation_empty_message">يرجى كتابة نص الرسالة</string>
+    <string name="validation_past_time">يجب أن يكون التاريخ والوقت المحددان في المستقبل</string>
+    <string name="validation_sms_permission_required">يتطلب الإرسال التلقائي منح صلاحية إرسال الرسائل (SEND_SMS)</string>
+    <string name="contact_pick_failed">تعذر قراءة الرقم من جهة الاتصال المختارة</string>
+    <string name="contacts_permission_denied">تم رفض صلاحية جهات الاتصال؛ يمكنك كتابة الرقم يدوياً</string>
+
+    <!-- Notifications & SMS failure reasons -->
+    <string name="notification_channel_name">حالة الرسائل المجدولة</string>
+    <string name="notification_channel_desc">تنبيهات بنجاح أو فشل إرسال الرسائل النصية المجدولة</string>
+    <string name="notif_sent_title">تم إرسال الرسالة تلقائياً</string>
+    <string name="notif_sent_body">تم إرسال رسالتك إلى %s بنجاح.</string>
+    <string name="notif_failed_title">فشل إرسال الرسالة المجدولة</string>
+    <string name="notif_failed_body">تعذر الإرسال إلى %1$s: %2$s</string>
+
+    <string name="error_missing_send_sms_permission">صلاحية إرسال الرسائل (SEND_SMS) غير ممنوحة</string>
+    <string name="error_generic_failure">فشل عام من الشبكة أو الرصيد غير كافٍ</string>
+    <string name="error_generic_with_code">فشل الإرسال من الشبكة (رمز الخطأ: %d)</string>
+    <string name="error_radio_off">وضع الطيران مفعّل أو شبكة الاتصال مغلقة</string>
+    <string name="error_null_pdu">خطأ في تنسيق حزمة الرسالة (PDU)</string>
+    <string name="error_no_service">لا توجد تغطية شبكة حالياً</string>
+    <string name="error_limit_exceeded">تم تجاوز الحد الأقصى لإرسال الرسائل في النظام</string>
+    <string name="error_short_code_blocked">إرسال الرسائل إلى الأرقام المختصرة غير مسموح</string>
+    <string name="error_unknown_with_code">فشل غير متوقع أثناء الإرسال (الرمز: %d)</string>
+    <string name="error_missed_while_device_off">انقضى موعد الرسالة أثناء إيقاف تشغيل الجهاز</string>
+</resources>

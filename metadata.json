@@ -1,0 +1,6 @@
+{
+  "name": "مِرسال",
+  "description": "تطبيق عربي لجدولة الرسائل النصية وإرسالها تلقائياً في الخلفية يدعم أندرويد 4.0 فما فوق",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
