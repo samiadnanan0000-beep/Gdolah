@@ -66,8 +66,8 @@ class SmsDbHelper(context: Context) :
   }
 
   fun getById(id: Long): ScheduledSms? {
-    readableDatabase
-      .query(
+    val cursor =
+      readableDatabase.query(
         TABLE_MESSAGES,
         null,
         "$COL_ID = ?",
@@ -76,15 +76,17 @@ class SmsDbHelper(context: Context) :
         null,
         null,
       )
-      .use { cursor ->
-        return if (cursor.moveToFirst()) fromCursor(cursor) else null
-      }
+    try {
+      return if (cursor.moveToFirst()) fromCursor(cursor) else null
+    } finally {
+      cursor.close()
+    }
   }
 
   fun getAll(): List<ScheduledSms> {
     val list = mutableListOf<ScheduledSms>()
-    readableDatabase
-      .query(
+    val cursor =
+      readableDatabase.query(
         TABLE_MESSAGES,
         null,
         null,
@@ -93,18 +95,20 @@ class SmsDbHelper(context: Context) :
         null,
         "CASE WHEN $COL_STATUS = 'SCHEDULED' THEN 0 WHEN $COL_STATUS = 'SENDING' THEN 1 ELSE 2 END ASC, $COL_SCHEDULED_AT ASC",
       )
-      .use { cursor ->
-        while (cursor.moveToNext()) {
-          list.add(fromCursor(cursor))
-        }
+    try {
+      while (cursor.moveToNext()) {
+        list.add(fromCursor(cursor))
       }
+    } finally {
+      cursor.close()
+    }
     return list
   }
 
   fun getPendingScheduled(): List<ScheduledSms> {
     val list = mutableListOf<ScheduledSms>()
-    readableDatabase
-      .query(
+    val cursor =
+      readableDatabase.query(
         TABLE_MESSAGES,
         null,
         "$COL_STATUS = ?",
@@ -113,11 +117,13 @@ class SmsDbHelper(context: Context) :
         null,
         "$COL_SCHEDULED_AT ASC",
       )
-      .use { cursor ->
-        while (cursor.moveToNext()) {
-          list.add(fromCursor(cursor))
-        }
+    try {
+      while (cursor.moveToNext()) {
+        list.add(fromCursor(cursor))
       }
+    } finally {
+      cursor.close()
+    }
     return list
   }
 

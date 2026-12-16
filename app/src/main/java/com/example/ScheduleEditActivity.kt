@@ -226,19 +226,24 @@ class ScheduleEditActivity : AppCompatActivity() {
         ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
       )
     try {
-      contentResolver.query(contactUri, projection, null, null, null)?.use { cursor ->
-        if (cursor.moveToFirst()) {
-          val numberIdx = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
-          val nameIdx = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
-          val rawNumber = if (numberIdx >= 0) cursor.getString(numberIdx) else null
-          val displayName = if (nameIdx >= 0) cursor.getString(nameIdx) else null
-          if (!rawNumber.isNullOrBlank()) {
-            binding.etPhone.setText(rawNumber.replace("\\s+".toRegex(), ""))
+      val cursor = contentResolver.query(contactUri, projection, null, null, null)
+      if (cursor != null) {
+        try {
+          if (cursor.moveToFirst()) {
+            val numberIdx = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
+            val nameIdx = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
+            val rawNumber = if (numberIdx >= 0) cursor.getString(numberIdx) else null
+            val displayName = if (nameIdx >= 0) cursor.getString(nameIdx) else null
+            if (!rawNumber.isNullOrBlank()) {
+              binding.etPhone.setText(rawNumber.replace("\\s+".toRegex(), ""))
+            }
+            if (!displayName.isNullOrBlank()) {
+              binding.etRecipientName.setText(displayName)
+            }
+            return
           }
-          if (!displayName.isNullOrBlank()) {
-            binding.etRecipientName.setText(displayName)
-          }
-          return
+        } finally {
+          cursor.close()
         }
       }
       Snackbar.make(binding.rootEditCoordinator, R.string.contact_pick_failed, Snackbar.LENGTH_SHORT)

@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -110,7 +111,7 @@ class SmsMessageAdapter(
       val bg = ContextCompat.getDrawable(context, R.drawable.bg_status_pill)?.mutate()
       if (bg != null) {
         DrawableCompat.setTint(bg, ContextCompat.getColor(context, bgRes))
-        binding.tvStatusBadge.background = bg
+        ViewCompat.setBackground(binding.tvStatusBadge, bg)
       }
     }
 
